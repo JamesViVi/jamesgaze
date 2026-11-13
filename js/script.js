@@ -11,6 +11,7 @@
    06. Selected Works Config
    07. Selected Works Rotation
    08. Selected Works Loader
+   08b. Learning Path Prices
    09. Case Study Mobile Dots
    10. Mobile Menu
    11. Section Scroll Effects
@@ -623,6 +624,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
+
+                /*
+                    圖片完全解碼後才淡入（.is-loaded），
+                    載入失敗也解除隱藏，避免整格空白。
+                */
+
+                const reveal = () => {
+
+                    img.classList.add(
+                        "is-loaded"
+                    );
+
+                };
+
+                if (
+                    typeof img.decode === "function"
+                ) {
+
+                    img.decode()
+                        .then(reveal)
+                        .catch(reveal);
+
+                } else if (img.complete) {
+
+                    reveal();
+
+                } else {
+
+                    img.addEventListener(
+                        "load",
+                        reveal,
+                        { once: true }
+                    );
+
+                    img.addEventListener(
+                        "error",
+                        reveal,
+                        { once: true }
+                    );
+
+                }
+
             }
         );
 
@@ -661,6 +704,465 @@ document.addEventListener("DOMContentLoaded", () => {
         loadWorkSet(
             getCurrentWorkSet()
         );
+
+        initWorkReveal(
+            worksGrid
+        );
+
+    }
+
+
+    /* =====================================================
+       07b. SELECTED WORKS REVEAL
+       -----------------------------------------------------
+       進入畫面後，6 張圖依序「由大縮小＋淡入」。
+
+       桌機／平板：
+       依每張圖實際位置，以「閱讀順序的頭、尾、第二、
+       倒數第二…」交錯出場，所以不論格狀怎麼排，
+       都會上下左右錯落，不會同時出現。
+
+       手機（單欄）：
+       每張圖各自進入畫面時淡入。
+
+       數值可調：
+       WORK_REVEAL_STEP_MS  每張之間的間隔
+       ===================================================== */
+
+    const WORK_REVEAL_STEP_MS = 150;
+
+
+    function initWorkReveal(grid) {
+
+        const images =
+            Array.from(
+                grid.querySelectorAll(
+                    ".work-image"
+                )
+            );
+
+        if (!images.length) {
+
+            return;
+
+        }
+
+
+        function show(img, delay) {
+
+            img.style.setProperty(
+                "--jg-work-delay",
+                `${delay}ms`
+            );
+
+            img.classList.add(
+                "is-shown"
+            );
+
+            /* 動畫結束後清掉延遲，避免影響 hover 等效果 */
+
+            setTimeout(
+                () => {
+
+                    img.classList.add(
+                        "is-settled"
+                    );
+
+                },
+                delay + 1400
+            );
+
+        }
+
+
+        if (
+            state.prefersReducedMotion ||
+            !("IntersectionObserver" in window)
+        ) {
+
+            images.forEach(
+                (img) => show(img, 0)
+            );
+
+            return;
+
+        }
+
+
+        const isMobile =
+            window.innerWidth <= 767;
+
+
+        /* ---------- 手機：各自觸發 ---------- */
+
+        if (isMobile) {
+
+            const itemObserver =
+                new IntersectionObserver(
+                    (entries, observer) => {
+
+                        entries.forEach(
+                            (entry) => {
+
+                                if (
+                                    !entry.isIntersecting
+                                ) {
+
+                                    return;
+
+                                }
+
+                                show(
+                                    entry.target,
+                                    0
+                                );
+
+                                observer.unobserve(
+                                    entry.target
+                                );
+
+                            }
+                        );
+
+                    },
+                    {
+                        threshold: 0.15,
+                        rootMargin:
+                            "0px 0px -8% 0px"
+                    }
+                );
+
+            images.forEach(
+                (img) =>
+                    itemObserver.observe(img)
+            );
+
+            return;
+
+        }
+
+
+        /* ---------- 桌機／平板：整組依序 ---------- */
+
+        const gridObserver =
+            new IntersectionObserver(
+                (entries, observer) => {
+
+                    if (
+                        !entries.some(
+                            (entry) =>
+                                entry.isIntersecting
+                        )
+                    ) {
+
+                        return;
+
+                    }
+
+                    observer.disconnect();
+
+
+                    /* 依實際位置排閱讀順序：由上到下、左到右 */
+
+                    const reading =
+                        images
+                            .map((img) => {
+
+                                const rect =
+                                    img.getBoundingClientRect();
+
+                                return {
+                                    img,
+                                    top: rect.top,
+                                    left: rect.left
+                                };
+
+                            })
+                            .sort((a, b) => {
+
+                                if (
+                                    Math.abs(
+                                        a.top - b.top
+                                    ) > 40
+                                ) {
+
+                                    return a.top - b.top;
+
+                                }
+
+                                return a.left - b.left;
+
+                            })
+                            .map((item) => item.img);
+
+
+                    /* 頭、尾、第二、倒數第二… 交錯 */
+
+                    const order = [];
+
+                    let head = 0;
+
+                    let tail = reading.length - 1;
+
+                    while (head <= tail) {
+
+                        order.push(
+                            reading[head++]
+                        );
+
+                        if (head <= tail) {
+
+                            order.push(
+                                reading[tail--]
+                            );
+
+                        }
+
+                    }
+
+
+                    order.forEach(
+                        (img, index) => {
+
+                            show(
+                                img,
+                                index *
+                                WORK_REVEAL_STEP_MS
+                            );
+
+                        }
+                    );
+
+                },
+                {
+                    threshold: 0.15,
+                    rootMargin:
+                        "0px 0px -10% 0px"
+                }
+            );
+
+        gridObserver.observe(grid);
+
+    }
+
+
+
+    /* =====================================================
+       08b. LEARNING PATH 課程價格
+       -----------------------------------------------------
+       價格來源：Sheet「設定」分頁的 LP1／LP2／LP3價格
+       （公開 API 的 params.price，與 LP 頁同一支 API）。
+
+       防閃動：
+       1. html 加 .jg-price-pending 時價格先隱藏
+       2. 有上次快取 → 立刻顯示快取、背景更新
+       3. 沒快取 → 等 API 回來才顯示（head 有 4 秒保險，
+          逾時就顯示 HTML 內的備用價格）
+       API 失敗時維持 HTML 內的備用價格。
+       格式與 LP 頁一致：NT $3,000元
+       ===================================================== */
+
+    const PRICE_API_URL =
+        "https://script.google.com/macros/s/AKfycbwC-LG0gskNwglEwla2FloU5rr2MiMkKCq9srZz92iKzOHgFOsVSNzVvh8DANPHbwbxMw/exec";
+
+    const PRICE_CACHE_KEY = "jg_price_cache_v1";
+
+    const PRICE_TIMEOUT_MS = 8000;
+
+
+    function initCoursePrices() {
+
+        const nodes =
+            document.querySelectorAll(
+                "[data-price-course]"
+            );
+
+
+        function release() {
+
+            document.documentElement
+                .classList.remove(
+                    "jg-price-pending"
+                );
+
+        }
+
+
+        if (!nodes.length) {
+
+            release();
+
+            return;
+
+        }
+
+
+        function formatPrice(value) {
+
+            return (
+                "NT $" +
+                Number(value).toLocaleString(
+                    "en-US"
+                ) +
+                "元"
+            );
+
+        }
+
+
+        function applyPrices(prices) {
+
+            if (
+                !prices ||
+                typeof prices !== "object"
+            ) {
+
+                return;
+
+            }
+
+            nodes.forEach((node) => {
+
+                const course =
+                    node.getAttribute(
+                        "data-price-course"
+                    );
+
+                const value =
+                    Number(prices[course]);
+
+                if (
+                    !isFinite(value) ||
+                    value <= 0
+                ) {
+
+                    return;
+
+                }
+
+                const text =
+                    formatPrice(value);
+
+                if (
+                    node.textContent.trim() !==
+                    text
+                ) {
+
+                    node.textContent = text;
+
+                }
+
+            });
+
+        }
+
+
+        /* 1. 先用上次快取 */
+
+        try {
+
+            const cached =
+                JSON.parse(
+                    localStorage.getItem(
+                        PRICE_CACHE_KEY
+                    ) || "null"
+                );
+
+            if (cached && cached.price) {
+
+                applyPrices(cached.price);
+
+                release();
+
+            }
+
+        } catch (error) {
+
+            /* localStorage 不可用時略過 */
+
+        }
+
+
+        /* 2. 向 API 取最新價格 */
+
+        const controller =
+            new AbortController();
+
+        const timer =
+            setTimeout(
+                () => controller.abort(),
+                PRICE_TIMEOUT_MS
+            );
+
+
+        fetch(
+            PRICE_API_URL +
+            "?action=sessions",
+            { signal: controller.signal }
+        )
+            .then((response) => {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "HTTP " + response.status
+                    );
+
+                }
+
+                return response.json();
+
+            })
+            .then((data) => {
+
+                const prices =
+                    data &&
+                    data.ok &&
+                    data.params &&
+                    data.params.price;
+
+                if (!prices) {
+
+                    throw new Error(
+                        "API 沒有價格資料"
+                    );
+
+                }
+
+                applyPrices(prices);
+
+                try {
+
+                    localStorage.setItem(
+                        PRICE_CACHE_KEY,
+                        JSON.stringify({
+                            t: Date.now(),
+                            price: prices
+                        })
+                    );
+
+                } catch (error) {
+
+                    /* 略過 */
+
+                }
+
+            })
+            .catch((error) => {
+
+                console.warn(
+                    "James Gaze price load failed:",
+                    error
+                );
+
+            })
+            .finally(() => {
+
+                clearTimeout(timer);
+
+                release();
+
+            });
 
     }
 
@@ -1634,6 +2136,8 @@ initHero();
 initHeroResponsive();
 
 initSelectedWorks();
+
+initCoursePrices();
 
 initCaseStudyDots();
 

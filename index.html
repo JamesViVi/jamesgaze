@@ -66,6 +66,43 @@
     >
 
 
+
+    <!-- 防閃動：
+         1) Selected Works 圖片載入完成並進入畫面後，依序由大縮小＋淡入
+         2) Learning Path 價格在取得 Sheet 資料前先隱藏（最多 4 秒保險） -->
+    <style>
+        /* Selected Works：由大縮小＋淡入，節奏與 Learning Path 圖片一致 */
+        .jg-js .work-image {
+            opacity: 0;
+            transform: scale(1.04);
+            transition:
+                opacity 850ms cubic-bezier(.22, .61, .36, 1),
+                transform 1200ms cubic-bezier(.22, .61, .36, 1);
+            transition-delay: var(--jg-work-delay, 0ms);
+            will-change: opacity, transform;
+        }
+        .jg-js .work-image.is-loaded.is-shown {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .jg-js .work-image.is-settled {
+            transition-delay: 0ms;
+            will-change: auto;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .jg-js .work-image { transition: none; transform: none; }
+        }
+        .jg-price-pending .course-price { visibility: hidden; }
+    </style>
+
+    <script>
+        (function (d) {
+            var c = d.documentElement.classList;
+            c.add("jg-js", "jg-price-pending");
+            setTimeout(function () { c.remove("jg-price-pending"); }, 4000);
+        })(document);
+    </script>
+
 </head>
 
 
@@ -367,7 +404,8 @@ SELECTED WORKS
         固定 6 張 DOM，RWD 由 CSS 控制。
         JS 依日期輪播 A → B → C … → H 組，
         只替換每張 <img> 的 src。
-        此處 src 為 A 組預設值。
+        src 先放透明佔位圖，由 JS 載入當日組別，
+        避免先載入 A 組再被換掉造成閃動。
         ================================================= -->
 
         <div
@@ -387,7 +425,7 @@ SELECTED WORKS
                 <div class="work-image-wrap">
 
                     <img
-                        src="images/A-work01.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         alt="Selected Work 01"
                         class="work-image"
                     >
@@ -408,7 +446,7 @@ SELECTED WORKS
                 <div class="work-image-wrap">
 
                     <img
-                        src="images/A-work02.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         alt="Selected Work 02"
                         class="work-image"
                     >
@@ -429,7 +467,7 @@ SELECTED WORKS
                 <div class="work-image-wrap">
 
                     <img
-                        src="images/A-work03.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         alt="Selected Work 03"
                         class="work-image"
                     >
@@ -450,7 +488,7 @@ SELECTED WORKS
                 <div class="work-image-wrap">
 
                     <img
-                        src="images/A-work04.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         alt="Selected Work 04"
                         class="work-image"
                     >
@@ -471,7 +509,7 @@ SELECTED WORKS
                 <div class="work-image-wrap">
 
                     <img
-                        src="images/A-work05.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         alt="Selected Work 05"
                         class="work-image"
                     >
@@ -492,7 +530,7 @@ SELECTED WORKS
                 <div class="work-image-wrap">
 
                     <img
-                        src="images/A-work06.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         alt="Selected Work 06"
                         class="work-image"
                     >
@@ -666,9 +704,9 @@ LEARNING PATH
 
 
 
-                    <p class="course-price">
+                    <p class="course-price" data-price-course="LP1">
 
-                        $3,000元
+                        NT $3,000元
 
                     </p>
 
@@ -762,9 +800,9 @@ LEARNING PATH
 
 
 
-            <p class="course-price">
+            <p class="course-price" data-price-course="LP2">
 
-                $20,000元
+                NT $20,000元
 
             </p>
 
@@ -869,9 +907,9 @@ COURSE 03
 
 
 
-            <p class="course-price">
+            <p class="course-price" data-price-course="LP3">
 
-                $55,000元
+                NT $55,000元
 
             </p>
 
