@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
        ===================================================== */
 
     const SESSION_API_URL =
-        "https://script.google.com/macros/s/AKfycbwC-LG0gskNwglEwla2FloU5rr2MiMkKCq9srZz92iKzOHgFOsVSNzVvh8DANPHbwbxMw/exec";
+        "https://script.google.com/macros/s/AKfycbzELN7sS6ERq1IL3wZxk5pxmE0AqRN8VoKAvPqLlRk7j5lzAmhB_jqFbnT-ouTQVnRG/exec";
 
     const SESSION_TIMEOUT_MS = 20000;
 

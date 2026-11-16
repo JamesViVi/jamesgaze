@@ -15,7 +15,7 @@
     "use strict";
 
     const API_URL =
-        "https://script.google.com/macros/s/AKfycbwC-LG0gskNwglEwla2FloU5rr2MiMkKCq9srZz92iKzOHgFOsVSNzVvh8DANPHbwbxMw/exec";
+        "https://script.google.com/macros/s/AKfycbzELN7sS6ERq1IL3wZxk5pxmE0AqRN8VoKAvPqLlRk7j5lzAmhB_jqFbnT-ouTQVnRG/exec";
 
     const POST_TIMEOUT_MS = 45000;
     const MSG_NO_LINK = "請使用課堂上的 QR 碼，或信件中的評價連結進入這一頁。找不到的話，請來信。";

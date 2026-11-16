@@ -11,7 +11,7 @@ API（POST，Content-Type: text/plain）：
 (function () {
     'use strict';
 
-    var API_URL = 'https://script.google.com/macros/s/AKfycbwC-LG0gskNwglEwla2FloU5rr2MiMkKCq9srZz92iKzOHgFOsVSNzVvh8DANPHbwbxMw/exec';
+    var API_URL = 'https://script.google.com/macros/s/AKfycbzELN7sS6ERq1IL3wZxk5pxmE0AqRN8VoKAvPqLlRk7j5lzAmhB_jqFbnT-ouTQVnRG/exec';
     var FALLBACK_MSG = '系統暫時無法處理，請以 IG 或 email 私訊告訴我，我會手動為您登記。';
 
     var params = new URLSearchParams(window.location.search);

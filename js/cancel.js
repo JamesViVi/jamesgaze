@@ -21,7 +21,7 @@
        ===================================================== */
 
     const API_URL =
-        "https://script.google.com/macros/s/AKfycbwC-LG0gskNwglEwla2FloU5rr2MiMkKCq9srZz92iKzOHgFOsVSNzVvh8DANPHbwbxMw/exec";
+        "https://script.google.com/macros/s/AKfycbzELN7sS6ERq1IL3wZxk5pxmE0AqRN8VoKAvPqLlRk7j5lzAmhB_jqFbnT-ouTQVnRG/exec";
 
     // 「幾天內匯出」由後端依 Sheet「設定」分頁的「退款承諾天數」回傳；讀不到時才用這個預設
     const DEFAULT_REFUND_DAYS = 3;
