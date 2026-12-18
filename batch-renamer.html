@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<!-- Google Analytics 4 -->
+    <script>
+        (function () {
+            var h = location.hostname;
+            if (h !== "jamesvivi.github.io" && h !== "jamesgaze.com" && h !== "www.jamesgaze.com") return;
+            var s = document.createElement("script");
+            s.async = true;
+            s.src = "https://www.googletagmanager.com/gtag/js?id=G-9NYZB830YB";
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag("js", new Date());
+            gtag("config", "G-9NYZB830YB", {
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false
+            });
+        })();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="看得見脈絡的批次改檔名。縮圖預覽、拖曳排序、積木式檔名結構，免費、離線、開源的 macOS 小工具。">
+<meta property="og:title" content="批次改檔名｜免費 Mac 工具｜凝視潛像 JAMES GAZE">
+<meta property="og:description" content="先看見圖與圖之間的關係，再決定順序與名字。免費、離線、開源。">
+<meta property="og:image" content="https://raw.githubusercontent.com/JamesViVi/batch-renamer/main/screenshot.png">
+<title>批次改檔名｜免費 Mac 工具｜凝視潛像 JAMES GAZE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600&family=Inter:wght@300;400&family=Noto+Sans+TC:wght@100;300;400&family=Noto+Serif+TC:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+<link rel="stylesheet" href="css/style.css">
+<style>
+.tool-page{--tw:min(calc(100% - var(--page-padding) * 2),1100px)}
+.tool-wrap{width:var(--tw);margin:0 auto}
+.tool-eyebrow{font-family:Inter,sans-serif;font-weight:400;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-gray)}
+.tool-page h1,.tool-page h2,.tool-page h3,.tool-page summary b,.tool-steps b,.tool-more-title{font-family:"Noto Serif TC",serif;font-weight:500}
+.tool-top{background:var(--bg-dark);color:var(--text-light);text-align:center;padding:calc(var(--header-height) + clamp(48px,8vw,96px)) 0 clamp(110px,16vw,190px)}
+.tool-top .tool-eyebrow{color:#aaa}
+.tool-top h1{font-size:clamp(30px,5.6vw,54px);line-height:1.4;margin:14px 0 18px;letter-spacing:.03em}
+.tool-sub{max-width:34em;margin:0 auto 32px!important;color:#ccc;font-weight:300;font-size:clamp(15px,2.2vw,18px);line-height:1.9}
+.tool-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tool-btn{display:inline-flex;flex-direction:column;align-items:center;min-width:240px;padding:13px 26px;border-radius:4px;border:1px solid var(--text-light);line-height:1.5;font-weight:400;transition:background .3s,color .3s}
+.tool-btn small{font:300 12px Inter,sans-serif;letter-spacing:.06em;opacity:.7}
+.tool-btn.p{background:var(--text-light);color:var(--text-dark)}.tool-btn.p:hover{background:#fff}
+.tool-btn.s{color:var(--text-light)}.tool-btn.s:hover{background:rgba(255,255,255,.14)}
+.tool-meta{margin-top:18px;font:300 13px Inter,"Noto Sans TC",sans-serif;color:#aaa;letter-spacing:.03em}
+.tool-meta a{text-decoration:underline;text-underline-offset:3px}
+.tool-top details{max-width:34em;margin:14px auto 0;text-align:left;font-size:14px;color:#bbb;font-weight:300}
+.tool-top summary{cursor:pointer;text-align:center;color:#aaa}
+.tool-top details p{margin-top:8px}
+.tool-shot{margin-top:calc(-1 * clamp(80px,12vw,150px));position:relative;padding-bottom:clamp(40px,7vw,90px)}
+.tool-shot img{width:100%;height:auto;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.14)}
+.tool-shot p{text-align:center;font-size:12px;color:var(--text-gray);margin-top:14px}
+.tool-sec{padding:clamp(40px,7vw,84px) 0;border-top:1px solid #d4d4d4}
+.tool-sec h2{font-size:clamp(24px,3.6vw,34px);line-height:1.4;margin:8px 0 22px}
+.tool-story{max-width:36em;font-weight:300;line-height:2}
+.tool-story p+p{margin-top:1.1em}
+.tool-feat{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px}
+.tool-feat .n{font:500 28px "Cormorant Garamond",serif;color:var(--text-gray)}
+.tool-feat h3{font-size:17px;margin:10px 0 8px}
+.tool-feat p{font-size:14.5px;color:#444;line-height:1.85;font-weight:300}
+.tool-steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tool-steps li{counter-increment:s;padding-top:14px;border-top:2px solid var(--bg-dark)}
+.tool-steps li::before{content:"0" counter(s);font:500 22px "Cormorant Garamond",serif;color:var(--text-gray);display:block}
+.tool-steps b{display:block;margin:4px 0 6px}
+.tool-steps p{font-size:14.5px;color:#444;font-weight:300}
+.tool-note{margin-top:28px;padding:16px 20px;background:#e2e2e2;border-left:3px solid var(--bg-dark);font-size:14.5px;color:#333;font-weight:300}
+.tool-table{border-collapse:collapse;width:100%;max-width:560px;font-size:14.5px}
+.tool-table td,.tool-table th{padding:9px 6px;border-bottom:1px solid #d4d4d4;text-align:left;font-weight:300}
+.tool-table th{color:var(--text-gray);font:400 12px Inter,sans-serif;letter-spacing:.1em}
+.tool-table td:first-child{white-space:nowrap;padding-right:24px}
+.tool-page kbd{font:400 12.5px Inter,sans-serif;background:#fff;border:1px solid #ccc;border-radius:4px;padding:1px 7px}
+.tool-faq details{padding:16px 0;border-bottom:1px solid #d4d4d4}
+.tool-faq summary{cursor:pointer;font-weight:400}
+.tool-faq details p{margin-top:8px;color:#444;font-size:15px;font-weight:300}
+.tool-faq a,.tool-more a{text-decoration:underline;text-underline-offset:3px}
+.tool-more{padding:clamp(40px,7vw,80px) 0;border-top:1px solid #d4d4d4;text-align:center}
+.tool-more-title{font-size:20px;margin-bottom:6px}
+.tool-more p{font-weight:300;color:#444}
+@media(max-width:999px){.tool-feat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:767px){.tool-feat,.tool-steps{grid-template-columns:1fr}.tool-btn{width:100%}}
+</style>
+</head>
+<body>
+
+<header
+    class="site-header"
+    id="site-header"
+>
+
+    <div class="header-inner">
+
+
+        <!-- Logo -->
+
+        <a
+            class="site-logo"
+            href="index.html"
+            aria-label="凝視潛像 James Gaze 首頁"
+        >
+
+            <span class="site-logo-cn">
+                凝視潛像
+            </span>
+
+            <span class="site-logo-en">
+                JAMES GAZE
+            </span>
+
+        </a>
+
+
+
+        <!-- Mobile Menu Button -->
+
+        <button
+            class="mobile-menu-toggle"
+            type="button"
+            aria-label="開啟網站選單"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+        >
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+
+
+        <!-- Explore Course -->
+
+        <a
+            class="header-course-cta"
+            href="index.html#learning-path"
+        >
+            探索課程
+        </a>
+
+
+    </div>
+
+</header>
+
+
+        <!-- Navigation -->
+
+        <nav
+            class="primary-navigation"
+            id="primary-navigation"
+            aria-label="主要網站導覽"
+        >
+
+            <ul>
+
+                <li>
+                    <a href="index.html#selected-works">
+                        SELECTED WORKS
+                    </a>
+                </li>
+
+                <li class="nav-item has-dropdown">
+
+                    <a
+                        href="index.html#learning-path"
+                        class="nav-item-link"
+                    >
+                        LEARNING PATH
+                    </a>
+
+                    <div class="nav-dropdown">
+
+                        <a href="LP1.html">
+                            人像創作體驗課
+                        </a>
+
+                        <a href="LP2.html">
+                            棚內肖像打光工作坊
+                        </a>
+
+                        <a href="LP3.html">
+                            人像風格美學工作坊
+                        </a>
+
+                    </div>
+
+                </li>
+
+                <li class="nav-item has-dropdown">
+
+                    <a
+                        href="index.html#case-study"
+                        class="nav-item-link"
+                    >
+                        CASE STUDY
+                    </a>
+
+                    <div class="nav-dropdown">
+
+                        <a href="Case01.html">
+                            人像創作規劃案例
+                        </a>
+
+                        <a href="Case02.html">
+                            光線逆向拆解案例
+                        </a>
+
+                        <a href="Case03.html">
+                            視覺元素分析案例
+                        </a>
+
+                    </div>
+
+                </li>
+
+                <li>
+                    <a href="about.html">
+                        ABOUT JAMES
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+<main class="tool-page">
+
+<section class="tool-top"><div class="tool-wrap">
+  <div class="tool-eyebrow">Free tool for macOS</div>
+  <h1>看得見脈絡的批次改檔名</h1>
+  <p class="tool-sub">先看見每張圖之間的關係，再決定它們的順序與名字。免費、離線，檔案不會離開你的電腦。</p>
+  <div class="tool-btns">
+    <a class="tool-btn p" href="https://github.com/JamesViVi/batch-renamer/releases/latest/download/BatchRenamer-arm64.zip">下載 Mac 版<small>Apple 晶片（M1 以上）</small></a>
+    <a class="tool-btn s" href="https://github.com/JamesViVi/batch-renamer/releases/latest/download/BatchRenamer-x64.zip">下載 Mac 版<small>Intel 處理器</small></a>
+  </div>
+  <div class="tool-meta">免費 ・ 開源（MIT）・ <a href="https://github.com/JamesViVi/batch-renamer/releases">所有版本</a> ・ <a href="https://github.com/JamesViVi/batch-renamer">GitHub</a></div>
+  <details><summary>我的 Mac 該選哪一個？</summary>
+    <p>點螢幕左上角蘋果選單 → 關於這台 Mac。「晶片」欄寫 Apple M1、M2、M3、M4 等，選 Apple 晶片版；寫 Intel，選 Intel 版。</p>
+  </details>
+</div></section>
+
+<section class="tool-shot"><div class="tool-wrap">
+  <img src="https://raw.githubusercontent.com/JamesViVi/batch-renamer/main/screenshot.png" alt="批次改檔名的操作畫面：左側是縮圖與新檔名，右側是檔名結構設定">
+  <p>操作畫面（目前介面為繁體中文）</p>
+</div></section>
+
+<section class="tool-sec"><div class="tool-wrap">
+  <div class="tool-eyebrow">Why</div>
+  <h2>為什麼自己做一個</h2>
+  <div class="tool-story">
+    <p>我用過 Adobe 的軟體，設計得不錯，但功能太多、有點肥大，而且我不想再訂閱。也試過其他的小軟體，卻都不好用：它們只給你一排檔名，看不到圖與圖之間的脈絡。</p>
+    <p>整理一組照片的順序，靠的不是檔名，是畫面。所以我把縮圖放在最前面，先看圖、排順序，最後再一次命名。</p>
+  </div>
+</div></section>
+
+<section class="tool-sec"><div class="tool-wrap">
+  <div class="tool-eyebrow">Features</div>
+  <h2>只做這件事，做得順手</h2>
+  <div class="tool-feat">
+    <div><div class="n">01</div><h3>縮圖為主</h3><p>雙擊或按空白鍵放大預覽，RAW、HEIC 等 macOS 能顯示的格式也看得到。</p></div>
+    <div><div class="n">02</div><h3>拖曳排序，可多選</h3><p>⌘ 或 Shift 選多張，整批一起拖，藍色指示線落在兩張圖之間，位置一目了然。</p></div>
+    <div><div class="n">03</div><h3>積木式檔名</h3><p>原檔名、文字、日期（可用 EXIF 拍攝時間）、序列（1～6 位數），自由增減與調整順序，第一張的結果即時預覽。</p></div>
+    <div><div class="n">04</div><h3>本機處理</h3><p>直接改原檔名，或複製到新資料夾。不上傳、不需要網路，設定自動記住。</p></div>
+  </div>
+</div></section>
+
+<section class="tool-sec" id="install"><div class="tool-wrap">
+  <div class="tool-eyebrow">Install</div>
+  <h2>三步驟安裝</h2>
+  <ol class="tool-steps">
+    <li><b>下載並解壓縮</b><p>選擇上方對應你 Mac 的版本。</p></li>
+    <li><b>拖進「應用程式」</b><p>把「批次改檔名」拖進 Finder 的應用程式資料夾。</p></li>
+    <li><b>第一次開啟</b><p>對 App 按右鍵 → 打開。若仍被擋，到「系統設定 → 隱私權與安全性」，按「仍要打開」。只需一次。</p></li>
+  </ol>
+  <div class="tool-note">為什麼會被擋？因為這是個人製作的免費小工具，沒有付費申請 Apple 的開發者公證，所以 macOS 第一次會多一道確認。原始碼完全公開，可到 GitHub 檢查。</div>
+</div></section>
+
+<section class="tool-sec"><div class="tool-wrap">
+  <div class="tool-eyebrow">Shortcuts</div>
+  <h2>快捷鍵</h2>
+  <table class="tool-table">
+    <tr><th>動作</th><th>按鍵</th></tr>
+    <tr><td>選取</td><td>單擊</td></tr>
+    <tr><td>加選／取消</td><td><kbd>⌘</kbd> ＋ 單擊</td></tr>
+    <tr><td>選取一段範圍</td><td><kbd>Shift</kbd> ＋ 單擊</td></tr>
+    <tr><td>全選</td><td><kbd>⌘</kbd> <kbd>A</kbd></td></tr>
+    <tr><td>放大預覽</td><td>雙擊，或 <kbd>空白鍵</kbd></td></tr>
+    <tr><td>上一張／下一張</td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
+    <tr><td>移出清單</td><td><kbd>Delete</kbd></td></tr>
+  </table>
+</div></section>
+
+<section class="tool-sec tool-faq"><div class="tool-wrap">
+  <div class="tool-eyebrow">FAQ</div>
+  <h2>常見問題</h2>
+  <details><summary>改名之後可以還原嗎？</summary><p>不行。第一次使用請先拿備份的檔案試試看，確認結果再用在正式檔案上。「複製到新資料夾」模式不會動到原檔，比較安全。</p></details>
+  <details><summary>按 Delete 會刪除我的檔案嗎？</summary><p>不會。Delete 只是把檔案從 App 的清單中移出，電腦裡的檔案完全不受影響。</p></details>
+  <details><summary>我的照片會被上傳嗎？</summary><p>不會。所有處理都在你的電腦上完成，App 不需要網路。</p></details>
+  <details><summary>有 Windows 版嗎？</summary><p>目前只有 macOS 版。我自己沒有用 Windows 電腦，如果有需求就敲碗（可以到 <a href="https://github.com/JamesViVi/batch-renamer/issues">GitHub Issues</a> 留言），我再來評估。</p></details>
+  <details><summary>遇到問題或想提建議？</summary><p>可以到 <a href="https://github.com/JamesViVi/batch-renamer/issues">GitHub Issues</a> 留言。這是個人興趣專案，我會盡力看，但無法保證回覆時間。</p></details>
+</div></section>
+
+<section class="tool-more"><div class="tool-wrap">
+  <p class="tool-more-title">喜歡這個工具嗎？</p>
+  <p>我另一件在做的事，是人像攝影的教學。想看看的話，<a href="index.html#learning-path">這裡是課程介紹</a>。</p>
+</div></section>
+
+</main>
+
+<footer
+    class="site-footer"
+>
+
+
+    <div class="footer-inner">
+
+
+        <!-- Footer Logo -->
+
+        <a
+            class="footer-logo"
+            href="index.html"
+            aria-label="返回首頁"
+        >
+
+            <span class="footer-logo-cn">
+                凝視潛像
+            </span>
+
+            <span class="footer-logo-en">
+                JAMES GAZE
+            </span>
+
+        </a>
+
+
+
+        <!-- Footer Links -->
+
+        <nav
+    class="footer-navigation"
+    aria-label="Footer 社群連結"
+>
+    <ul>
+
+        <li>
+            <a
+                class="footer-social-link"
+                href="https://www.instagram.com/jamesgazetw/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+            >
+                <img
+                    class="footer-social-icon"
+                    src="https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/instagram.svg"
+                    alt=""
+                    aria-hidden="true"
+                >
+            </a>
+        </li>
+
+        <li>
+            <a
+                class="footer-social-link"
+                href="https://www.youtube.com/@jamesgazetw"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+            >
+                <img
+                    class="footer-social-icon"
+                    src="https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/youtube.svg"
+                    alt=""
+                    aria-hidden="true"
+                >
+            </a>
+        </li>
+
+        <li>
+            <a
+                class="footer-social-link"
+                href="https://www.facebook.com/jamesgazetw/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+            >
+                <img
+                    class="footer-social-icon"
+                    src="https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/facebook.svg"
+                    alt=""
+                    aria-hidden="true"
+                >
+            </a>
+        </li>
+
+        <li>
+            <a
+                class="footer-social-link"
+                href="mailto:jamesgaze.tw@gmail.com"
+                aria-label="Email"
+            >
+                        <img
+                            class="footer-mail-icon"
+                            src="https://www.svgrepo.com/show/521128/email-1.svg"
+                            alt=""
+                            aria-hidden="true"
+                        >
+
+            </a>
+        </li>
+
+    </ul>
+</nav>
+
+
+
+        <!-- Copyright -->
+
+        <p class="footer-copyright">
+
+            © James Gaze. All Rights Reserved.
+
+        </p>
+
+
+    </div>
+
+
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
